@@ -10,6 +10,8 @@ Click any reading for the panel: one row per provider, a small dial per limit wi
 
 ## Install
 
+Requires DeepSeek Harness `^0.3.0-rc.1`: the bundle declares `engines.dsh` accordingly, and it uses the web server's own route admission, which 0.3 replaced `connection.requestRejection` with.
+
 ```sh
 git clone https://github.com/blkot/dsh-usage-hub.git
 ```

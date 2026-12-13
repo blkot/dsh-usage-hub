@@ -48,7 +48,7 @@ const OPENCODE_LIMITS_PATH = '/api/experimental/usage/limits'
 const DEFAULT_OPENCODE_RECORD = 'llm-pi-ai/opencode-go'
 
 /** Host services this plugin needs before it activates. */
-export const inject = ['webServer', 'connection']
+export const inject = ['webServer']
 
 /**
  * Mount the snapshot route while this plugin is active.
@@ -134,16 +134,8 @@ function resolveSettings(config) {
  * @param res - Node response.
  */
 async function handle(ctx, settings, state, req, res) {
-  let rejection
-  try {
-    rejection = ctx.connection.requestRejection(req)
-  } catch (error) {
-    rejection = reasonOf(error)
-  }
-  if (rejection !== undefined) {
-    send(res, 403, failure({ code: 'forbidden', message: 'forbidden' }))
-    return
-  }
+  // The web server admits this route itself (auth defaults to required), so
+  // the Host/Origin fence is its job, not ours.
   if (req.method !== 'GET' && req.method !== 'POST') {
     send(res, 405, failure({ code: 'method', message: 'method not allowed' }))
     return

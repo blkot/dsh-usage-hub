@@ -1,5 +1,7 @@
 # dsh-usage-hub
 
+[![License: MITNC-1.1](https://img.shields.io/badge/License-MITNC--1.1-red.svg)](https://github.com/the-shop/mitnc/blob/v1.1/LICENSE)
+
 Aggregated subscription usage for the [DeepSeek Harness](https://github.com/deepseek-ai/dsh) composer dock: the DeepSeek API balance, the OpenCode Go allowance, the Codex subscription and the GLM (Z.ai) plan, side by side, in one panel.
 
 ```
@@ -98,4 +100,4 @@ The Refresh button keeps its label and only adds a spinner: a longer "Refreshing
 
 ## License
 
-MIT
+[MITNC-1.1](LICENSE)
